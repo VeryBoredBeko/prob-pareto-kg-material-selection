@@ -1,0 +1,85 @@
+{
+  "@context": {
+    "kg": "https://example.org/material-robot-kg/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "type": "@type",
+    "label": "rdfs:label",
+    "subClassOf": {
+      "@id": "rdfs:subClassOf",
+      "@type": "@id"
+    },
+    "partOf": {
+      "@id": "kg:partOf",
+      "@type": "@id"
+    },
+    "hasComponent": {
+      "@id": "kg:hasComponent",
+      "@type": "@id"
+    },
+    "candidateMaterial": {
+      "@id": "kg:candidateMaterial",
+      "@type": "@id"
+    },
+    "requiresCriterion": {
+      "@id": "kg:requiresCriterion",
+      "@type": "@id"
+    },
+    "hasProperty": {
+      "@id": "kg:hasProperty",
+      "@type": "@id"
+    },
+    "compatibleProcess": {
+      "@id": "kg:compatibleProcess",
+      "@type": "@id"
+    },
+    "risk": {
+      "@id": "kg:risk",
+      "@type": "@id"
+    },
+    "supports": {
+      "@id": "kg:supports",
+      "@type": "@id"
+    },
+    "derivedFrom": {
+      "@id": "kg:derivedFrom",
+      "@type": "@id"
+    },
+    "appliesWhen": {
+      "@id": "kg:appliesWhen",
+      "@type": "@id"
+    },
+    "recommendationStatus": "kg:recommendationStatus",
+    "confidence": "kg:confidence",
+    "valueType": "kg:valueType",
+    "notes": "kg:notes",
+    "sourcePath": "kg:sourcePath",
+    "materialClass": "kg:materialClass",
+    "ofMaterial": {
+      "@id": "kg:ofMaterial",
+      "@type": "@id"
+    },
+    "ofCriterion": {
+      "@id": "kg:ofCriterion",
+      "@type": "@id"
+    },
+    "property": "kg:property",
+    "nominal": {
+      "@id": "kg:nominal",
+      "@type": "xsd:double"
+    },
+    "min": {
+      "@id": "kg:min",
+      "@type": "xsd:double"
+    },
+    "max": {
+      "@id": "kg:max",
+      "@type": "xsd:double"
+    },
+    "unit": "kg:unit",
+    "conditions": "kg:conditions",
+    "evidenceText": "kg:evidenceText",
+    "doi": "kg:doi"
+  },
+  "@graph": []
+}

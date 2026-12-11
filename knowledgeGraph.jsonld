@@ -1,0 +1,4490 @@
+{
+  "@context": {
+    "kg": "https://example.org/material-robot-kg/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "type": "@type",
+    "label": "rdfs:label",
+    "subClassOf": {
+      "@id": "rdfs:subClassOf",
+      "@type": "@id"
+    },
+    "partOf": {
+      "@id": "kg:partOf",
+      "@type": "@id"
+    },
+    "hasComponent": {
+      "@id": "kg:hasComponent",
+      "@type": "@id"
+    },
+    "candidateMaterial": {
+      "@id": "kg:candidateMaterial",
+      "@type": "@id"
+    },
+    "requiresCriterion": {
+      "@id": "kg:requiresCriterion",
+      "@type": "@id"
+    },
+    "hasProperty": {
+      "@id": "kg:hasProperty",
+      "@type": "@id"
+    },
+    "compatibleProcess": {
+      "@id": "kg:compatibleProcess",
+      "@type": "@id"
+    },
+    "risk": {
+      "@id": "kg:risk",
+      "@type": "@id"
+    },
+    "supports": {
+      "@id": "kg:supports",
+      "@type": "@id"
+    },
+    "derivedFrom": {
+      "@id": "kg:derivedFrom",
+      "@type": "@id"
+    },
+    "appliesWhen": {
+      "@id": "kg:appliesWhen",
+      "@type": "@id"
+    },
+    "recommendationStatus": "kg:recommendationStatus",
+    "confidence": "kg:confidence",
+    "valueType": "kg:valueType",
+    "notes": "kg:notes",
+    "sourcePath": "kg:sourcePath"
+  },
+  "@graph": [
+    {
+      "@id": "kg:knowledge_graph",
+      "type": "kg:KnowledgeGraph",
+      "label": "Граф знаний выбора материалов деталей робота",
+      "recommendationStatus": "prototype_screening_graph",
+      "confidence": "mixed",
+      "notes": "Граф объединяет заданную пользователем компонентную структуру, инженерные правила предварительного скрининга и найденный корпус научных публикаций. Не заменяет расчёты, испытания, валидацию стерилизации, анализ рисков и требования регуляторных документов."
+    },
+    {
+      "@id": "kg:surgical_knee_manipulator",
+      "type": "kg:System",
+      "label": "Коллаборативный хирургический манипулятор для эндопротезирования коленного сустава",
+      "partOf": [
+        {
+          "@id": "kg:knowledge_graph"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:mechanical_reliability"
+        },
+        {
+          "@id": "kg:positioning_accuracy"
+        },
+        {
+          "@id": "kg:sterilization_compatibility"
+        },
+        {
+          "@id": "kg:manufacturability"
+        },
+        {
+          "@id": "kg:economic_feasibility"
+        }
+      ]
+    },
+    {
+      "@id": "kg:source_corpus_primary",
+      "type": "kg:EvidenceSource",
+      "label": "Объединённый корпус поиска по выбору материалов для хирургической робототехники",
+      "sourcePath": "/home/sandbox/combined_surgical_robot_materials.papertable",
+      "notes": "74 записи после дедупликации; используется как корпус доказательств, а не как автоматическое подтверждение каждой связи."
+    },
+    {
+      "@id": "kg:source_corpus_component",
+      "type": "kg:EvidenceSource",
+      "label": "Объединённый корпус по выбору материалов компонентов и графам знаний",
+      "sourcePath": "/home/sandbox/combined_material_selection_robot_knowledge_graph.papertable",
+      "notes": "Корпус первого поискового раунда; содержит результаты по компонентам робота, многокритериальному выбору и представлению инженерных знаний."
+    },
+    {
+      "@id": "kg:mechanical_reliability",
+      "type": "kg:SelectionCriterion",
+      "label": "Механическая надёжность",
+      "valueType": "hard_constraint",
+      "confidence": "medium",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:static_strength",
+      "type": "kg:SelectionCriterion",
+      "label": "Статическая прочность",
+      "valueType": "hard_constraint",
+      "confidence": "medium",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:fatigue_strength",
+      "type": "kg:SelectionCriterion",
+      "label": "Усталостная прочность",
+      "valueType": "hard_constraint",
+      "confidence": "medium",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:contact_fatigue",
+      "type": "kg:SelectionCriterion",
+      "label": "Контактная выносливость",
+      "valueType": "hard_constraint",
+      "confidence": "medium",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:fracture_toughness",
+      "type": "kg:SelectionCriterion",
+      "label": "Трещиностойкость",
+      "valueType": "constraint",
+      "confidence": "medium",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:stiffness",
+      "type": "kg:SelectionCriterion",
+      "label": "Жёсткость",
+      "valueType": "constraint",
+      "confidence": "medium",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:dimensional_stability",
+      "type": "kg:SelectionCriterion",
+      "label": "Размерная стабильность",
+      "valueType": "constraint",
+      "confidence": "medium",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:positioning_accuracy",
+      "type": "kg:SelectionCriterion",
+      "label": "Точность позиционирования",
+      "valueType": "system_requirement",
+      "confidence": "medium",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:low_mass",
+      "type": "kg:SelectionCriterion",
+      "label": "Малая масса",
+      "valueType": "optimization",
+      "confidence": "medium",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:specific_stiffness",
+      "type": "kg:SelectionCriterion",
+      "label": "Удельная жёсткость",
+      "valueType": "optimization",
+      "confidence": "medium",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:wear_resistance",
+      "type": "kg:SelectionCriterion",
+      "label": "Износостойкость",
+      "valueType": "constraint",
+      "confidence": "medium",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:low_friction",
+      "type": "kg:SelectionCriterion",
+      "label": "Низкий коэффициент трения",
+      "valueType": "constraint",
+      "confidence": "medium",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:corrosion_resistance",
+      "type": "kg:SelectionCriterion",
+      "label": "Коррозионная стойкость",
+      "valueType": "hard_constraint",
+      "confidence": "medium",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:chemical_resistance",
+      "type": "kg:SelectionCriterion",
+      "label": "Стойкость к моющим и дезинфицирующим средствам",
+      "valueType": "hard_constraint",
+      "confidence": "medium",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:sterilization_compatibility",
+      "type": "kg:SelectionCriterion",
+      "label": "Совместимость со стерилизацией и дезинфекцией",
+      "valueType": "hard_constraint",
+      "confidence": "medium",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:cleanability",
+      "type": "kg:SelectionCriterion",
+      "label": "Очищаемость и отсутствие труднодоступных загрязняемых зон",
+      "valueType": "constraint",
+      "confidence": "medium",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:biocompatibility",
+      "type": "kg:SelectionCriterion",
+      "label": "Биологическая совместимость при релевантном контакте",
+      "valueType": "conditional_constraint",
+      "confidence": "low",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:electrical_insulation",
+      "type": "kg:SelectionCriterion",
+      "label": "Электрическая изоляция",
+      "valueType": "conditional_constraint",
+      "confidence": "medium",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:thermal_stability",
+      "type": "kg:SelectionCriterion",
+      "label": "Термическая стабильность",
+      "valueType": "constraint",
+      "confidence": "medium",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:machinability",
+      "type": "kg:SelectionCriterion",
+      "label": "Обрабатываемость",
+      "valueType": "optimization",
+      "confidence": "medium",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:heat_treatability",
+      "type": "kg:SelectionCriterion",
+      "label": "Термообрабатываемость",
+      "valueType": "constraint",
+      "confidence": "medium",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:coating_compatibility",
+      "type": "kg:SelectionCriterion",
+      "label": "Совместимость с покрытием или упрочнением поверхности",
+      "valueType": "constraint",
+      "confidence": "medium",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:joining_compatibility",
+      "type": "kg:SelectionCriterion",
+      "label": "Совместимость соединения и посадки",
+      "valueType": "constraint",
+      "confidence": "medium",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:economic_feasibility",
+      "type": "kg:SelectionCriterion",
+      "label": "Стоимость и доступность",
+      "valueType": "optimization",
+      "confidence": "medium",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:supply_chain",
+      "type": "kg:SelectionCriterion",
+      "label": "Доступность и воспроизводимость поставок",
+      "valueType": "constraint",
+      "confidence": "medium",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:torsional_stiffness",
+      "type": "kg:SelectionCriterion",
+      "label": "Крутильная жёсткость",
+      "valueType": "constraint",
+      "confidence": "medium",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:manufacturability",
+      "type": "kg:SelectionCriterion",
+      "label": "Технологичность изготовления",
+      "valueType": "constraint",
+      "confidence": "medium",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:galling",
+      "type": "kg:SelectionCriterion",
+      "label": "Склонность к задирам",
+      "valueType": "constraint",
+      "confidence": "medium",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:recyclability",
+      "type": "kg:SelectionCriterion",
+      "label": "Ремонтопригодность и перерабатываемость",
+      "valueType": "optimization",
+      "confidence": "low",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:stainless_steel_316l",
+      "type": "kg:MaterialCandidate",
+      "label": "Нержавеющая сталь 316L",
+      "materialClass": "metal",
+      "hasProperty": [
+        {
+          "@id": "kg:corrosion_resistance"
+        },
+        {
+          "@id": "kg:chemical_resistance"
+        },
+        {
+          "@id": "kg:machinability"
+        },
+        {
+          "@id": "kg:static_strength"
+        }
+      ],
+      "recommendationStatus": "candidate_for_screening",
+      "confidence": "medium",
+      "notes": "Sterilizable stainless-steel candidate; verify hardness, fatigue, galling and surface finish for each tribological pair.",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:stainless_steel_17_4ph",
+      "type": "kg:MaterialCandidate",
+      "label": "Нержавеющая сталь 17-4PH",
+      "materialClass": "metal",
+      "hasProperty": [
+        {
+          "@id": "kg:static_strength"
+        },
+        {
+          "@id": "kg:fatigue_strength"
+        },
+        {
+          "@id": "kg:corrosion_resistance"
+        },
+        {
+          "@id": "kg:heat_treatability"
+        },
+        {
+          "@id": "kg:machinability"
+        }
+      ],
+      "recommendationStatus": "candidate_for_screening",
+      "confidence": "medium",
+      "notes": "High-strength corrosion-resistant candidate; verify heat-treatment condition and corrosion performance after processing.",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:stainless_steel_440c",
+      "type": "kg:MaterialCandidate",
+      "label": "Нержавеющая подшипниковая сталь 440C",
+      "materialClass": "metal",
+      "hasProperty": [
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:contact_fatigue"
+        },
+        {
+          "@id": "kg:corrosion_resistance"
+        },
+        {
+          "@id": "kg:heat_treatability"
+        }
+      ],
+      "recommendationStatus": "candidate_for_screening",
+      "confidence": "medium",
+      "notes": "Candidate for bearing and rolling-contact parts; verify sterilant compatibility and corrosion under the real cleaning cycle.",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:bearing_steel_52100",
+      "type": "kg:MaterialCandidate",
+      "label": "Подшипниковая сталь 52100",
+      "materialClass": "metal",
+      "hasProperty": [
+        {
+          "@id": "kg:contact_fatigue"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:heat_treatability"
+        },
+        {
+          "@id": "kg:stiffness"
+        }
+      ],
+      "recommendationStatus": "candidate_for_screening",
+      "confidence": "medium",
+      "notes": "Candidate for rolling elements and bearing rings in protected internal assemblies; corrosion and cleaning exposure require explicit assessment.",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:gear_steel_18crnimo7_6",
+      "type": "kg:MaterialCandidate",
+      "label": "Цементуемая зубчатая сталь 18CrNiMo7-6",
+      "materialClass": "metal",
+      "hasProperty": [
+        {
+          "@id": "kg:contact_fatigue"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:fracture_toughness"
+        },
+        {
+          "@id": "kg:heat_treatability"
+        }
+      ],
+      "recommendationStatus": "candidate_for_screening",
+      "confidence": "medium",
+      "notes": "Candidate for hardened precision gears; specify case depth, core toughness, distortion control and lubrication.",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:gear_steel_20mncr5",
+      "type": "kg:MaterialCandidate",
+      "label": "Цементуемая сталь 20MnCr5",
+      "materialClass": "metal",
+      "hasProperty": [
+        {
+          "@id": "kg:contact_fatigue"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:heat_treatability"
+        },
+        {
+          "@id": "kg:machinability"
+        }
+      ],
+      "recommendationStatus": "candidate_for_screening",
+      "confidence": "medium",
+      "notes": "Candidate for carburized gears; final choice requires torque, life, lubrication and manufacturing data.",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:titanium_ti6al4v",
+      "type": "kg:MaterialCandidate",
+      "label": "Титановый сплав Ti-6Al-4V",
+      "materialClass": "metal",
+      "hasProperty": [
+        {
+          "@id": "kg:specific_stiffness"
+        },
+        {
+          "@id": "kg:static_strength"
+        },
+        {
+          "@id": "kg:corrosion_resistance"
+        },
+        {
+          "@id": "kg:low_mass"
+        },
+        {
+          "@id": "kg:biocompatibility"
+        }
+      ],
+      "recommendationStatus": "candidate_for_screening",
+      "confidence": "medium",
+      "notes": "Lightweight corrosion-resistant candidate for selected structural parts; verify stiffness, galling, machining and cost.",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:aluminum_6061_t6",
+      "type": "kg:MaterialCandidate",
+      "label": "Алюминиевый сплав 6061-T6",
+      "materialClass": "metal",
+      "hasProperty": [
+        {
+          "@id": "kg:low_mass"
+        },
+        {
+          "@id": "kg:machinability"
+        },
+        {
+          "@id": "kg:economic_feasibility"
+        },
+        {
+          "@id": "kg:specific_stiffness"
+        }
+      ],
+      "recommendationStatus": "candidate_for_screening",
+      "confidence": "medium",
+      "notes": "Candidate for housings and non-contact structural covers; verify stiffness, wear, corrosion protection and sterilization cycle.",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:aluminum_7075_t6",
+      "type": "kg:MaterialCandidate",
+      "label": "Алюминиевый сплав 7075-T6",
+      "materialClass": "metal",
+      "hasProperty": [
+        {
+          "@id": "kg:low_mass"
+        },
+        {
+          "@id": "kg:specific_stiffness"
+        },
+        {
+          "@id": "kg:static_strength"
+        },
+        {
+          "@id": "kg:machinability"
+        }
+      ],
+      "recommendationStatus": "candidate_for_screening",
+      "confidence": "medium",
+      "notes": "Higher-strength lightweight candidate; verify corrosion protection, stress corrosion and sterilant compatibility.",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:peek_unfilled",
+      "type": "kg:MaterialCandidate",
+      "label": "PEEK без наполнителя",
+      "materialClass": "polymer",
+      "hasProperty": [
+        {
+          "@id": "kg:chemical_resistance"
+        },
+        {
+          "@id": "kg:sterilization_compatibility"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:low_friction"
+        },
+        {
+          "@id": "kg:electrical_insulation"
+        }
+      ],
+      "recommendationStatus": "candidate_for_screening",
+      "confidence": "medium",
+      "notes": "Candidate for bushings, guides and insulating parts; verify creep, load, wear pair and sterilization ageing.",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:peek_cf",
+      "type": "kg:MaterialCandidate",
+      "label": "Угленаполненный PEEK",
+      "materialClass": "polymer_composite",
+      "hasProperty": [
+        {
+          "@id": "kg:specific_stiffness"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:chemical_resistance"
+        },
+        {
+          "@id": "kg:sterilization_compatibility"
+        },
+        {
+          "@id": "kg:low_mass"
+        }
+      ],
+      "recommendationStatus": "candidate_for_screening",
+      "confidence": "medium",
+      "notes": "Candidate for stiff lightweight components and tribological parts; verify counterface wear, anisotropy and process capability.",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:ptfe",
+      "type": "kg:MaterialCandidate",
+      "label": "PTFE",
+      "materialClass": "polymer",
+      "hasProperty": [
+        {
+          "@id": "kg:low_friction"
+        },
+        {
+          "@id": "kg:chemical_resistance"
+        },
+        {
+          "@id": "kg:electrical_insulation"
+        }
+      ],
+      "recommendationStatus": "candidate_for_screening",
+      "confidence": "medium",
+      "notes": "Candidate for low-friction elements and seals; verify creep, wear, dimensional stability and sterilization ageing.",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:ceramic_si3n4",
+      "type": "kg:MaterialCandidate",
+      "label": "Керамика Si3N4",
+      "materialClass": "ceramic",
+      "hasProperty": [
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:corrosion_resistance"
+        },
+        {
+          "@id": "kg:low_friction"
+        },
+        {
+          "@id": "kg:thermal_stability"
+        }
+      ],
+      "recommendationStatus": "candidate_for_screening",
+      "confidence": "medium",
+      "notes": "Candidate for rolling elements or hybrid bearings; verify fracture risk, contamination control and assembly loads.",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:carbon_fiber_epoxy",
+      "type": "kg:MaterialCandidate",
+      "label": "Углепластик на эпоксидной матрице",
+      "materialClass": "composite",
+      "hasProperty": [
+        {
+          "@id": "kg:specific_stiffness"
+        },
+        {
+          "@id": "kg:low_mass"
+        },
+        {
+          "@id": "kg:fatigue_strength"
+        }
+      ],
+      "recommendationStatus": "candidate_for_screening",
+      "confidence": "medium",
+      "notes": "Candidate for covers or selected links; verify sterilization, impact damage, joints, outgassing and inspectability.",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:aramid_fiber_composite",
+      "type": "kg:MaterialCandidate",
+      "label": "Арамидный композиционный материал",
+      "materialClass": "composite",
+      "hasProperty": [
+        {
+          "@id": "kg:low_mass"
+        },
+        {
+          "@id": "kg:fatigue_strength"
+        },
+        {
+          "@id": "kg:fracture_toughness"
+        }
+      ],
+      "recommendationStatus": "candidate_for_screening",
+      "confidence": "medium",
+      "notes": "Candidate for rotor-retaining bandage concepts; verify centrifugal containment, resin ageing, balance and manufacturing qualification.",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:bronze",
+      "type": "kg:MaterialCandidate",
+      "label": "Бронза",
+      "materialClass": "metal",
+      "hasProperty": [
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:low_friction"
+        },
+        {
+          "@id": "kg:machinability"
+        }
+      ],
+      "recommendationStatus": "candidate_for_screening",
+      "confidence": "medium",
+      "notes": "Candidate for selected sliding pairs; verify galvanic compatibility, lubrication, sterilant exposure and debris generation.",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:cnc_machining",
+      "type": "kg:ManufacturingProcess",
+      "label": "Механическая обработка с ЧПУ",
+      "confidence": "medium"
+    },
+    {
+      "@id": "kg:turning_grinding",
+      "type": "kg:ManufacturingProcess",
+      "label": "Точение и шлифование",
+      "confidence": "medium"
+    },
+    {
+      "@id": "kg:carburizing",
+      "type": "kg:ManufacturingProcess",
+      "label": "Цементация и закалка",
+      "confidence": "medium"
+    },
+    {
+      "@id": "kg:nitriding",
+      "type": "kg:ManufacturingProcess",
+      "label": "Азотирование",
+      "confidence": "medium"
+    },
+    {
+      "@id": "kg:anodizing",
+      "type": "kg:ManufacturingProcess",
+      "label": "Анодирование алюминия",
+      "confidence": "medium"
+    },
+    {
+      "@id": "kg:passivation",
+      "type": "kg:ManufacturingProcess",
+      "label": "Пассивирование нержавеющей стали",
+      "confidence": "medium"
+    },
+    {
+      "@id": "kg:polishing",
+      "type": "kg:ManufacturingProcess",
+      "label": "Прецизионная полировка",
+      "confidence": "medium"
+    },
+    {
+      "@id": "kg:additive_manufacturing",
+      "type": "kg:ManufacturingProcess",
+      "label": "Аддитивное изготовление",
+      "confidence": "medium"
+    },
+    {
+      "@id": "kg:injection_molding",
+      "type": "kg:ManufacturingProcess",
+      "label": "Литьё под давлением инженерного полимера",
+      "confidence": "medium"
+    },
+    {
+      "@id": "kg:composite_layup",
+      "type": "kg:ManufacturingProcess",
+      "label": "Формование композиционного материала",
+      "confidence": "medium"
+    },
+    {
+      "@id": "kg:coating",
+      "type": "kg:ManufacturingProcess",
+      "label": "Износостойкое или низкофрикционное покрытие",
+      "confidence": "medium"
+    },
+    {
+      "@id": "kg:robot_components",
+      "type": "kg:ComponentGroup",
+      "label": "Компоненты робота",
+      "partOf": [
+        {
+          "@id": "kg:surgical_knee_manipulator"
+        }
+      ]
+    },
+    {
+      "@id": "kg:galvanic_corrosion",
+      "type": "kg:DesignRisk",
+      "label": "Гальваническая коррозия разнородных материалов",
+      "confidence": "medium"
+    },
+    {
+      "@id": "kg:fretting",
+      "type": "kg:DesignRisk",
+      "label": "Фреттинг и микроподвижки в посадках",
+      "confidence": "medium"
+    },
+    {
+      "@id": "kg:galling",
+      "type": "kg:DesignRisk",
+      "label": "Задиры в резьбах и скользящих парах",
+      "confidence": "medium"
+    },
+    {
+      "@id": "kg:creep",
+      "type": "kg:DesignRisk",
+      "label": "Ползучесть полимеров",
+      "confidence": "medium"
+    },
+    {
+      "@id": "kg:sterilization_ageing",
+      "type": "kg:DesignRisk",
+      "label": "Старение под действием циклов стерилизации",
+      "confidence": "medium"
+    },
+    {
+      "@id": "kg:cleaning_traps",
+      "type": "kg:DesignRisk",
+      "label": "Зоны удержания загрязнений и сложная очистка",
+      "confidence": "medium"
+    },
+    {
+      "@id": "kg:thermal_distortion",
+      "type": "kg:DesignRisk",
+      "label": "Термическая деформация и потеря точности",
+      "confidence": "medium"
+    },
+    {
+      "@id": "kg:gear_pitting",
+      "type": "kg:DesignRisk",
+      "label": "Питтинг и контактная усталость зубьев",
+      "confidence": "medium"
+    },
+    {
+      "@id": "kg:bearing_fatigue",
+      "type": "kg:DesignRisk",
+      "label": "Усталость дорожек качения и роликов",
+      "confidence": "medium"
+    },
+    {
+      "@id": "kg:rotor_burst",
+      "type": "kg:DesignRisk",
+      "label": "Разрушение бандажа ротора при центробежной нагрузке",
+      "confidence": "medium"
+    },
+    {
+      "@id": "kg:composite_delamination",
+      "type": "kg:DesignRisk",
+      "label": "Расслоение композиционного материала",
+      "confidence": "medium"
+    },
+    {
+      "@id": "kg:support_structure",
+      "type": "kg:Component",
+      "label": "Несущая (опорная) конструкция",
+      "partOf": [
+        {
+          "@id": "kg:robot_components"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:stainless_steel_17_4ph"
+        },
+        {
+          "@id": "kg:aluminum_7075_t6"
+        },
+        {
+          "@id": "kg:aluminum_6061_t6"
+        },
+        {
+          "@id": "kg:titanium_ti6al4v"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:static_strength"
+        },
+        {
+          "@id": "kg:stiffness"
+        },
+        {
+          "@id": "kg:dimensional_stability"
+        },
+        {
+          "@id": "kg:low_mass"
+        },
+        {
+          "@id": "kg:corrosion_resistance"
+        },
+        {
+          "@id": "kg:machinability"
+        },
+        {
+          "@id": "kg:economic_feasibility"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:cnc_machining"
+        },
+        {
+          "@id": "kg:anodizing"
+        },
+        {
+          "@id": "kg:passivation"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "Нужны расчёт жёсткости, собственных частот, устойчивости и точности базирования.",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:galvanic_corrosion"
+        },
+        {
+          "@id": "kg:thermal_distortion"
+        }
+      ]
+    },
+    {
+      "@id": "kg:support_housing",
+      "type": "kg:Component",
+      "label": "Корпус опорной конструкции",
+      "partOf": [
+        {
+          "@id": "kg:support_structure"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:aluminum_6061_t6"
+        },
+        {
+          "@id": "kg:aluminum_7075_t6"
+        },
+        {
+          "@id": "kg:stainless_steel_316l"
+        },
+        {
+          "@id": "kg:stainless_steel_17_4ph"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:stiffness"
+        },
+        {
+          "@id": "kg:low_mass"
+        },
+        {
+          "@id": "kg:corrosion_resistance"
+        },
+        {
+          "@id": "kg:machinability"
+        },
+        {
+          "@id": "kg:cleanability"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:cnc_machining"
+        },
+        {
+          "@id": "kg:anodizing"
+        },
+        {
+          "@id": "kg:passivation"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:galvanic_corrosion"
+        },
+        {
+          "@id": "kg:thermal_distortion"
+        }
+      ]
+    },
+    {
+      "@id": "kg:base_platform",
+      "type": "kg:Component",
+      "label": "Основание / станина / платформа",
+      "partOf": [
+        {
+          "@id": "kg:support_structure"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:aluminum_7075_t6"
+        },
+        {
+          "@id": "kg:stainless_steel_17_4ph"
+        },
+        {
+          "@id": "kg:titanium_ti6al4v"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:stiffness"
+        },
+        {
+          "@id": "kg:static_strength"
+        },
+        {
+          "@id": "kg:dimensional_stability"
+        },
+        {
+          "@id": "kg:low_mass"
+        },
+        {
+          "@id": "kg:economic_feasibility"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:cnc_machining"
+        },
+        {
+          "@id": "kg:anodizing"
+        },
+        {
+          "@id": "kg:passivation"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:thermal_distortion"
+        }
+      ]
+    },
+    {
+      "@id": "kg:support_pads",
+      "type": "kg:Component",
+      "label": "Опорные подпятники",
+      "partOf": [
+        {
+          "@id": "kg:support_structure"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:stainless_steel_316l"
+        },
+        {
+          "@id": "kg:stainless_steel_17_4ph"
+        },
+        {
+          "@id": "kg:peek_unfilled"
+        },
+        {
+          "@id": "kg:bronze"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:low_friction"
+        },
+        {
+          "@id": "kg:static_strength"
+        },
+        {
+          "@id": "kg:corrosion_resistance"
+        },
+        {
+          "@id": "kg:cleanability"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:turning_grinding"
+        },
+        {
+          "@id": "kg:polishing"
+        },
+        {
+          "@id": "kg:injection_molding"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:fretting"
+        },
+        {
+          "@id": "kg:galling"
+        }
+      ]
+    },
+    {
+      "@id": "kg:adjusting_cups",
+      "type": "kg:Component",
+      "label": "Чашки под регулировочные винты",
+      "partOf": [
+        {
+          "@id": "kg:support_pads"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:stainless_steel_316l"
+        },
+        {
+          "@id": "kg:stainless_steel_17_4ph"
+        },
+        {
+          "@id": "kg:bronze"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:galling"
+        },
+        {
+          "@id": "kg:corrosion_resistance"
+        },
+        {
+          "@id": "kg:machinability"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:turning_grinding"
+        },
+        {
+          "@id": "kg:polishing"
+        },
+        {
+          "@id": "kg:passivation"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:galling"
+        },
+        {
+          "@id": "kg:fretting"
+        }
+      ]
+    },
+    {
+      "@id": "kg:adjusting_shims",
+      "type": "kg:Component",
+      "label": "Регулировочные подкладки",
+      "partOf": [
+        {
+          "@id": "kg:support_pads"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:stainless_steel_316l"
+        },
+        {
+          "@id": "kg:peek_unfilled"
+        },
+        {
+          "@id": "kg:ptfe"
+        },
+        {
+          "@id": "kg:bronze"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:dimensional_stability"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:low_friction"
+        },
+        {
+          "@id": "kg:chemical_resistance"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:cnc_machining"
+        },
+        {
+          "@id": "kg:injection_molding"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:creep"
+        },
+        {
+          "@id": "kg:fretting"
+        }
+      ]
+    },
+    {
+      "@id": "kg:foot_overlays",
+      "type": "kg:Component",
+      "label": "Накладки на опорные лапы",
+      "partOf": [
+        {
+          "@id": "kg:support_pads"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:peek_unfilled"
+        },
+        {
+          "@id": "kg:ptfe"
+        },
+        {
+          "@id": "kg:rubber_like_polymer"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:low_friction"
+        },
+        {
+          "@id": "kg:cleanability"
+        },
+        {
+          "@id": "kg:chemical_resistance"
+        },
+        {
+          "@id": "kg:sterilization_compatibility"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:injection_molding"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "rubber_like_polymer требует отдельной спецификации и не введён как материал-кандидат до задания требуемой твёрдости и стерилизации.",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:sterilization_ageing"
+        },
+        {
+          "@id": "kg:creep"
+        }
+      ]
+    },
+    {
+      "@id": "kg:rubber_like_polymer",
+      "type": "kg:UnspecifiedMaterialClass",
+      "label": "Эластомерный материал — требует спецификации",
+      "recommendationStatus": "needs_specification",
+      "confidence": "low",
+      "notes": "Добавлен как placeholder, поскольку тип эластомера, твёрдость и цикл стерилизации не заданы."
+    },
+    {
+      "@id": "kg:manipulator",
+      "type": "kg:Component",
+      "label": "Манипулятор",
+      "partOf": [
+        {
+          "@id": "kg:robot_components"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:titanium_ti6al4v"
+        },
+        {
+          "@id": "kg:aluminum_7075_t6"
+        },
+        {
+          "@id": "kg:aluminum_6061_t6"
+        },
+        {
+          "@id": "kg:stainless_steel_17_4ph"
+        },
+        {
+          "@id": "kg:carbon_fiber_epoxy"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:positioning_accuracy"
+        },
+        {
+          "@id": "kg:stiffness"
+        },
+        {
+          "@id": "kg:specific_stiffness"
+        },
+        {
+          "@id": "kg:low_mass"
+        },
+        {
+          "@id": "kg:fatigue_strength"
+        },
+        {
+          "@id": "kg:cleanability"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:cnc_machining"
+        },
+        {
+          "@id": "kg:anodizing"
+        },
+        {
+          "@id": "kg:passivation"
+        },
+        {
+          "@id": "kg:composite_layup"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:thermal_distortion"
+        },
+        {
+          "@id": "kg:composite_delamination"
+        }
+      ]
+    },
+    {
+      "@id": "kg:link_bodies",
+      "type": "kg:Component",
+      "label": "Звенья — корпус",
+      "partOf": [
+        {
+          "@id": "kg:manipulator"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:titanium_ti6al4v"
+        },
+        {
+          "@id": "kg:aluminum_7075_t6"
+        },
+        {
+          "@id": "kg:aluminum_6061_t6"
+        },
+        {
+          "@id": "kg:stainless_steel_17_4ph"
+        },
+        {
+          "@id": "kg:carbon_fiber_epoxy"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:stiffness"
+        },
+        {
+          "@id": "kg:specific_stiffness"
+        },
+        {
+          "@id": "kg:low_mass"
+        },
+        {
+          "@id": "kg:fatigue_strength"
+        },
+        {
+          "@id": "kg:dimensional_stability"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:cnc_machining"
+        },
+        {
+          "@id": "kg:anodizing"
+        },
+        {
+          "@id": "kg:passivation"
+        },
+        {
+          "@id": "kg:composite_layup"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:thermal_distortion"
+        },
+        {
+          "@id": "kg:composite_delamination"
+        }
+      ]
+    },
+    {
+      "@id": "kg:end_flange",
+      "type": "kg:Component",
+      "label": "Концевые фланцы",
+      "partOf": [
+        {
+          "@id": "kg:manipulator"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:stainless_steel_17_4ph"
+        },
+        {
+          "@id": "kg:titanium_ti6al4v"
+        },
+        {
+          "@id": "kg:aluminum_7075_t6"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:stiffness"
+        },
+        {
+          "@id": "kg:static_strength"
+        },
+        {
+          "@id": "kg:fatigue_strength"
+        },
+        {
+          "@id": "kg:dimensional_stability"
+        },
+        {
+          "@id": "kg:joining_compatibility"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:cnc_machining"
+        },
+        {
+          "@id": "kg:turning_grinding"
+        },
+        {
+          "@id": "kg:passivation"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:fretting"
+        },
+        {
+          "@id": "kg:galvanic_corrosion"
+        }
+      ]
+    },
+    {
+      "@id": "kg:threaded_bushings",
+      "type": "kg:Component",
+      "label": "Резьбовые втулки",
+      "partOf": [
+        {
+          "@id": "kg:manipulator"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:stainless_steel_316l"
+        },
+        {
+          "@id": "kg:stainless_steel_17_4ph"
+        },
+        {
+          "@id": "kg:bronze"
+        },
+        {
+          "@id": "kg:peek_unfilled"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:galling"
+        },
+        {
+          "@id": "kg:corrosion_resistance"
+        },
+        {
+          "@id": "kg:machinability"
+        },
+        {
+          "@id": "kg:joining_compatibility"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:turning_grinding"
+        },
+        {
+          "@id": "kg:polishing"
+        },
+        {
+          "@id": "kg:injection_molding"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:galling"
+        },
+        {
+          "@id": "kg:fretting"
+        }
+      ]
+    },
+    {
+      "@id": "kg:locating_pins",
+      "type": "kg:Component",
+      "label": "Посадочные штифты",
+      "partOf": [
+        {
+          "@id": "kg:manipulator"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:stainless_steel_17_4ph"
+        },
+        {
+          "@id": "kg:stainless_steel_440c"
+        },
+        {
+          "@id": "kg:titanium_ti6al4v"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:static_strength"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:dimensional_stability"
+        },
+        {
+          "@id": "kg:corrosion_resistance"
+        },
+        {
+          "@id": "kg:fatigue_strength"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:turning_grinding"
+        },
+        {
+          "@id": "kg:polishing"
+        },
+        {
+          "@id": "kg:passivation"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:fretting"
+        },
+        {
+          "@id": "kg:galling"
+        }
+      ]
+    },
+    {
+      "@id": "kg:internal_channels",
+      "type": "kg:Component",
+      "label": "Внутренние каналы",
+      "partOf": [
+        {
+          "@id": "kg:manipulator"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:stainless_steel_316l"
+        },
+        {
+          "@id": "kg:stainless_steel_17_4ph"
+        },
+        {
+          "@id": "kg:peek_unfilled"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:cleanability"
+        },
+        {
+          "@id": "kg:corrosion_resistance"
+        },
+        {
+          "@id": "kg:chemical_resistance"
+        },
+        {
+          "@id": "kg:manufacturability"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:cnc_machining"
+        },
+        {
+          "@id": "kg:additive_manufacturing"
+        },
+        {
+          "@id": "kg:polishing"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "Нужно определить, являются ли каналы проходами кабелей, каналами охлаждения или зонами потенциального загрязнения.",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:cleaning_traps"
+        }
+      ]
+    },
+    {
+      "@id": "kg:joints_connections",
+      "type": "kg:Component",
+      "label": "Шарниры и соединения",
+      "partOf": [
+        {
+          "@id": "kg:robot_components"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:stainless_steel_17_4ph"
+        },
+        {
+          "@id": "kg:stainless_steel_440c"
+        },
+        {
+          "@id": "kg:bearing_steel_52100"
+        },
+        {
+          "@id": "kg:peek_unfilled"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:fatigue_strength"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:low_friction"
+        },
+        {
+          "@id": "kg:dimensional_stability"
+        },
+        {
+          "@id": "kg:corrosion_resistance"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:turning_grinding"
+        },
+        {
+          "@id": "kg:polishing"
+        },
+        {
+          "@id": "kg:passivation"
+        },
+        {
+          "@id": "kg:coating"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:fretting"
+        },
+        {
+          "@id": "kg:bearing_fatigue"
+        },
+        {
+          "@id": "kg:galling"
+        }
+      ]
+    },
+    {
+      "@id": "kg:joint_housings",
+      "type": "kg:Component",
+      "label": "Корпуса шарниров",
+      "partOf": [
+        {
+          "@id": "kg:joints_connections"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:stainless_steel_316l"
+        },
+        {
+          "@id": "kg:stainless_steel_17_4ph"
+        },
+        {
+          "@id": "kg:aluminum_7075_t6"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:stiffness"
+        },
+        {
+          "@id": "kg:static_strength"
+        },
+        {
+          "@id": "kg:corrosion_resistance"
+        },
+        {
+          "@id": "kg:cleanability"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:cnc_machining"
+        },
+        {
+          "@id": "kg:anodizing"
+        },
+        {
+          "@id": "kg:passivation"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:galvanic_corrosion"
+        },
+        {
+          "@id": "kg:thermal_distortion"
+        }
+      ]
+    },
+    {
+      "@id": "kg:stator_rotor_races",
+      "type": "kg:Component",
+      "label": "Обоймы статора и ротора",
+      "partOf": [
+        {
+          "@id": "kg:joints_connections"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:bearing_steel_52100"
+        },
+        {
+          "@id": "kg:stainless_steel_440c"
+        },
+        {
+          "@id": "kg:stainless_steel_17_4ph"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:contact_fatigue"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:stiffness"
+        },
+        {
+          "@id": "kg:corrosion_resistance"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:turning_grinding"
+        },
+        {
+          "@id": "kg:polishing"
+        },
+        {
+          "@id": "kg:coating"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:bearing_fatigue"
+        },
+        {
+          "@id": "kg:fretting"
+        }
+      ]
+    },
+    {
+      "@id": "kg:needle_rollers",
+      "type": "kg:Component",
+      "label": "Игольчатые ролики",
+      "partOf": [
+        {
+          "@id": "kg:joints_connections"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:bearing_steel_52100"
+        },
+        {
+          "@id": "kg:stainless_steel_440c"
+        },
+        {
+          "@id": "kg:ceramic_si3n4"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:contact_fatigue"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:low_friction"
+        },
+        {
+          "@id": "kg:corrosion_resistance"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:turning_grinding"
+        },
+        {
+          "@id": "kg:polishing"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:bearing_fatigue"
+        },
+        {
+          "@id": "kg:corrosion_resistance"
+        }
+      ]
+    },
+    {
+      "@id": "kg:thrust_washers",
+      "type": "kg:Component",
+      "label": "Упорные шайбы",
+      "partOf": [
+        {
+          "@id": "kg:joints_connections"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:bearing_steel_52100"
+        },
+        {
+          "@id": "kg:stainless_steel_440c"
+        },
+        {
+          "@id": "kg:peek_unfilled"
+        },
+        {
+          "@id": "kg:bronze"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:contact_fatigue"
+        },
+        {
+          "@id": "kg:low_friction"
+        },
+        {
+          "@id": "kg:corrosion_resistance"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:turning_grinding"
+        },
+        {
+          "@id": "kg:polishing"
+        },
+        {
+          "@id": "kg:injection_molding"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:fretting"
+        },
+        {
+          "@id": "kg:galling"
+        }
+      ]
+    },
+    {
+      "@id": "kg:balls",
+      "type": "kg:Component",
+      "label": "Шарики",
+      "partOf": [
+        {
+          "@id": "kg:joints_connections"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:bearing_steel_52100"
+        },
+        {
+          "@id": "kg:stainless_steel_440c"
+        },
+        {
+          "@id": "kg:ceramic_si3n4"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:contact_fatigue"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:low_friction"
+        },
+        {
+          "@id": "kg:corrosion_resistance"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:polishing"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:bearing_fatigue"
+        }
+      ]
+    },
+    {
+      "@id": "kg:bearing_races_inner_upper",
+      "type": "kg:Component",
+      "label": "Внутреннее / верхнее кольцо подшипника",
+      "partOf": [
+        {
+          "@id": "kg:joints_connections"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:bearing_steel_52100"
+        },
+        {
+          "@id": "kg:stainless_steel_440c"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:contact_fatigue"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:stiffness"
+        },
+        {
+          "@id": "kg:dimensional_stability"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:turning_grinding"
+        },
+        {
+          "@id": "kg:polishing"
+        },
+        {
+          "@id": "kg:coating"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:bearing_fatigue"
+        },
+        {
+          "@id": "kg:fretting"
+        }
+      ]
+    },
+    {
+      "@id": "kg:bearing_races_outer_lower",
+      "type": "kg:Component",
+      "label": "Внешнее / нижнее кольцо подшипника",
+      "partOf": [
+        {
+          "@id": "kg:joints_connections"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:bearing_steel_52100"
+        },
+        {
+          "@id": "kg:stainless_steel_440c"
+        },
+        {
+          "@id": "kg:stainless_steel_17_4ph"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:contact_fatigue"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:stiffness"
+        },
+        {
+          "@id": "kg:corrosion_resistance"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:turning_grinding"
+        },
+        {
+          "@id": "kg:polishing"
+        },
+        {
+          "@id": "kg:coating"
+        },
+        {
+          "@id": "kg:passivation"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:bearing_fatigue"
+        },
+        {
+          "@id": "kg:fretting"
+        }
+      ]
+    },
+    {
+      "@id": "kg:reducer_output_flange",
+      "type": "kg:Component",
+      "label": "Выходной фланец редуктора",
+      "partOf": [
+        {
+          "@id": "kg:joints_connections"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:stainless_steel_17_4ph"
+        },
+        {
+          "@id": "kg:titanium_ti6al4v"
+        },
+        {
+          "@id": "kg:gear_steel_18crnimo7_6"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:static_strength"
+        },
+        {
+          "@id": "kg:fatigue_strength"
+        },
+        {
+          "@id": "kg:stiffness"
+        },
+        {
+          "@id": "kg:dimensional_stability"
+        },
+        {
+          "@id": "kg:joining_compatibility"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:cnc_machining"
+        },
+        {
+          "@id": "kg:turning_grinding"
+        },
+        {
+          "@id": "kg:passivation"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:fretting"
+        }
+      ]
+    },
+    {
+      "@id": "kg:coupling",
+      "type": "kg:Component",
+      "label": "Муфта",
+      "partOf": [
+        {
+          "@id": "kg:joints_connections"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:stainless_steel_17_4ph"
+        },
+        {
+          "@id": "kg:aluminum_7075_t6"
+        },
+        {
+          "@id": "kg:peek_cf"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:fatigue_strength"
+        },
+        {
+          "@id": "kg:torsional_stiffness"
+        },
+        {
+          "@id": "kg:low_mass"
+        },
+        {
+          "@id": "kg:joining_compatibility"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:cnc_machining"
+        },
+        {
+          "@id": "kg:anodizing"
+        },
+        {
+          "@id": "kg:injection_molding"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:fretting"
+        },
+        {
+          "@id": "kg:composite_delamination"
+        }
+      ]
+    },
+    {
+      "@id": "kg:brake",
+      "type": "kg:Component",
+      "label": "Тормоз",
+      "partOf": [
+        {
+          "@id": "kg:joints_connections"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:stainless_steel_17_4ph"
+        },
+        {
+          "@id": "kg:stainless_steel_440c"
+        },
+        {
+          "@id": "kg:peek_unfilled"
+        },
+        {
+          "@id": "kg:bronze"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:thermal_stability"
+        },
+        {
+          "@id": "kg:static_strength"
+        },
+        {
+          "@id": "kg:chemical_resistance"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:cnc_machining"
+        },
+        {
+          "@id": "kg:turning_grinding"
+        },
+        {
+          "@id": "kg:coating"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:thermal_distortion"
+        },
+        {
+          "@id": "kg:galling"
+        }
+      ]
+    },
+    {
+      "@id": "kg:threads",
+      "type": "kg:Component",
+      "label": "Резьбы",
+      "partOf": [
+        {
+          "@id": "kg:joints_connections"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:stainless_steel_316l"
+        },
+        {
+          "@id": "kg:stainless_steel_17_4ph"
+        },
+        {
+          "@id": "kg:bronze"
+        },
+        {
+          "@id": "kg:peek_unfilled"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:galling"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:corrosion_resistance"
+        },
+        {
+          "@id": "kg:joining_compatibility"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:turning_grinding"
+        },
+        {
+          "@id": "kg:polishing"
+        },
+        {
+          "@id": "kg:passivation"
+        },
+        {
+          "@id": "kg:coating"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:galling"
+        },
+        {
+          "@id": "kg:fretting"
+        }
+      ]
+    },
+    {
+      "@id": "kg:drive_system",
+      "type": "kg:Component",
+      "label": "Приводная система",
+      "partOf": [
+        {
+          "@id": "kg:robot_components"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:aluminum_6061_t6"
+        },
+        {
+          "@id": "kg:aluminum_7075_t6"
+        },
+        {
+          "@id": "kg:stainless_steel_17_4ph"
+        },
+        {
+          "@id": "kg:bearing_steel_52100"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:low_mass"
+        },
+        {
+          "@id": "kg:stiffness"
+        },
+        {
+          "@id": "kg:thermal_stability"
+        },
+        {
+          "@id": "kg:electrical_insulation"
+        },
+        {
+          "@id": "kg:economic_feasibility"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:cnc_machining"
+        },
+        {
+          "@id": "kg:anodizing"
+        },
+        {
+          "@id": "kg:passivation"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:thermal_distortion"
+        },
+        {
+          "@id": "kg:galvanic_corrosion"
+        }
+      ]
+    },
+    {
+      "@id": "kg:motor_housing",
+      "type": "kg:Component",
+      "label": "Корпус электродвигателя",
+      "partOf": [
+        {
+          "@id": "kg:drive_system"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:aluminum_6061_t6"
+        },
+        {
+          "@id": "kg:aluminum_7075_t6"
+        },
+        {
+          "@id": "kg:stainless_steel_316l"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:low_mass"
+        },
+        {
+          "@id": "kg:thermal_stability"
+        },
+        {
+          "@id": "kg:stiffness"
+        },
+        {
+          "@id": "kg:electrical_insulation"
+        },
+        {
+          "@id": "kg:machinability"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:cnc_machining"
+        },
+        {
+          "@id": "kg:anodizing"
+        },
+        {
+          "@id": "kg:passivation"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:thermal_distortion"
+        }
+      ]
+    },
+    {
+      "@id": "kg:rotor_shaft",
+      "type": "kg:Component",
+      "label": "Вал ротора",
+      "partOf": [
+        {
+          "@id": "kg:drive_system"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:stainless_steel_17_4ph"
+        },
+        {
+          "@id": "kg:stainless_steel_440c"
+        },
+        {
+          "@id": "kg:titanium_ti6al4v"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:fatigue_strength"
+        },
+        {
+          "@id": "kg:torsional_stiffness"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:dimensional_stability"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:turning_grinding"
+        },
+        {
+          "@id": "kg:polishing"
+        },
+        {
+          "@id": "kg:passivation"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:fretting"
+        },
+        {
+          "@id": "kg:galling"
+        }
+      ]
+    },
+    {
+      "@id": "kg:rotor_retaining_sleeve",
+      "type": "kg:Component",
+      "label": "Удерживающая гильза / бандаж ротора",
+      "partOf": [
+        {
+          "@id": "kg:drive_system"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:aramid_fiber_composite"
+        },
+        {
+          "@id": "kg:carbon_fiber_epoxy"
+        },
+        {
+          "@id": "kg:stainless_steel_17_4ph"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:fatigue_strength"
+        },
+        {
+          "@id": "kg:low_mass"
+        },
+        {
+          "@id": "kg:specific_stiffness"
+        },
+        {
+          "@id": "kg:thermal_stability"
+        },
+        {
+          "@id": "kg:joining_compatibility"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:composite_layup"
+        },
+        {
+          "@id": "kg:cnc_machining"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "Для композитного бандажа необходим отдельный расчёт центробежной прочности, балансировки и квалификации технологии.",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:rotor_burst"
+        },
+        {
+          "@id": "kg:composite_delamination"
+        }
+      ]
+    },
+    {
+      "@id": "kg:reducers",
+      "type": "kg:Component",
+      "label": "Редукторы",
+      "partOf": [
+        {
+          "@id": "kg:robot_components"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:gear_steel_18crnimo7_6"
+        },
+        {
+          "@id": "kg:gear_steel_20mncr5"
+        },
+        {
+          "@id": "kg:bearing_steel_52100"
+        },
+        {
+          "@id": "kg:stainless_steel_17_4ph"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:contact_fatigue"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:torsional_stiffness"
+        },
+        {
+          "@id": "kg:dimensional_stability"
+        },
+        {
+          "@id": "kg:low_friction"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:turning_grinding"
+        },
+        {
+          "@id": "kg:carburizing"
+        },
+        {
+          "@id": "kg:nitriding"
+        },
+        {
+          "@id": "kg:coating"
+        },
+        {
+          "@id": "kg:polishing"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:gear_pitting"
+        },
+        {
+          "@id": "kg:bearing_fatigue"
+        },
+        {
+          "@id": "kg:thermal_distortion"
+        }
+      ]
+    },
+    {
+      "@id": "kg:harmonic_reducer",
+      "type": "kg:Component",
+      "label": "Волновой редуктор",
+      "partOf": [
+        {
+          "@id": "kg:reducers"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:gear_steel_18crnimo7_6"
+        },
+        {
+          "@id": "kg:gear_steel_20mncr5"
+        },
+        {
+          "@id": "kg:bearing_steel_52100"
+        },
+        {
+          "@id": "kg:stainless_steel_17_4ph"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:contact_fatigue"
+        },
+        {
+          "@id": "kg:fatigue_strength"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:dimensional_stability"
+        },
+        {
+          "@id": "kg:low_friction"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:carburizing"
+        },
+        {
+          "@id": "kg:nitriding"
+        },
+        {
+          "@id": "kg:turning_grinding"
+        },
+        {
+          "@id": "kg:polishing"
+        },
+        {
+          "@id": "kg:coating"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:gear_pitting"
+        },
+        {
+          "@id": "kg:bearing_fatigue"
+        }
+      ]
+    },
+    {
+      "@id": "kg:harmonic_flexspline",
+      "type": "kg:Component",
+      "label": "Гибкая шестерня",
+      "partOf": [
+        {
+          "@id": "kg:harmonic_reducer"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:gear_steel_18crnimo7_6"
+        },
+        {
+          "@id": "kg:gear_steel_20mncr5"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:fatigue_strength"
+        },
+        {
+          "@id": "kg:fracture_toughness"
+        },
+        {
+          "@id": "kg:contact_fatigue"
+        },
+        {
+          "@id": "kg:dimensional_stability"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:carburizing"
+        },
+        {
+          "@id": "kg:nitriding"
+        },
+        {
+          "@id": "kg:turning_grinding"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:gear_pitting"
+        },
+        {
+          "@id": "kg:thermal_distortion"
+        }
+      ]
+    },
+    {
+      "@id": "kg:harmonic_circular_spline",
+      "type": "kg:Component",
+      "label": "Жёсткая шестерня",
+      "partOf": [
+        {
+          "@id": "kg:harmonic_reducer"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:gear_steel_18crnimo7_6"
+        },
+        {
+          "@id": "kg:gear_steel_20mncr5"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:contact_fatigue"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:stiffness"
+        },
+        {
+          "@id": "kg:dimensional_stability"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:carburizing"
+        },
+        {
+          "@id": "kg:nitriding"
+        },
+        {
+          "@id": "kg:turning_grinding"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:gear_pitting"
+        }
+      ]
+    },
+    {
+      "@id": "kg:harmonic_output_flange",
+      "type": "kg:Component",
+      "label": "Выходной фланец волнового редуктора",
+      "partOf": [
+        {
+          "@id": "kg:harmonic_reducer"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:stainless_steel_17_4ph"
+        },
+        {
+          "@id": "kg:gear_steel_18crnimo7_6"
+        },
+        {
+          "@id": "kg:titanium_ti6al4v"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:stiffness"
+        },
+        {
+          "@id": "kg:fatigue_strength"
+        },
+        {
+          "@id": "kg:dimensional_stability"
+        },
+        {
+          "@id": "kg:low_mass"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:cnc_machining"
+        },
+        {
+          "@id": "kg:turning_grinding"
+        },
+        {
+          "@id": "kg:passivation"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:fretting"
+        }
+      ]
+    },
+    {
+      "@id": "kg:cycloidal_reducer",
+      "type": "kg:Component",
+      "label": "Циклоидный редуктор",
+      "partOf": [
+        {
+          "@id": "kg:reducers"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:gear_steel_18crnimo7_6"
+        },
+        {
+          "@id": "kg:gear_steel_20mncr5"
+        },
+        {
+          "@id": "kg:bearing_steel_52100"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:contact_fatigue"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:fracture_toughness"
+        },
+        {
+          "@id": "kg:low_friction"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:carburizing"
+        },
+        {
+          "@id": "kg:nitriding"
+        },
+        {
+          "@id": "kg:turning_grinding"
+        },
+        {
+          "@id": "kg:polishing"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:gear_pitting"
+        },
+        {
+          "@id": "kg:bearing_fatigue"
+        }
+      ]
+    },
+    {
+      "@id": "kg:cycloidal_eccentric",
+      "type": "kg:Component",
+      "label": "Эксцентрик циклоидного редуктора",
+      "partOf": [
+        {
+          "@id": "kg:cycloidal_reducer"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:gear_steel_18crnimo7_6"
+        },
+        {
+          "@id": "kg:stainless_steel_17_4ph"
+        },
+        {
+          "@id": "kg:bearing_steel_52100"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:fatigue_strength"
+        },
+        {
+          "@id": "kg:contact_fatigue"
+        },
+        {
+          "@id": "kg:dimensional_stability"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:turning_grinding"
+        },
+        {
+          "@id": "kg:nitriding"
+        },
+        {
+          "@id": "kg:polishing"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:bearing_fatigue"
+        },
+        {
+          "@id": "kg:fretting"
+        }
+      ]
+    },
+    {
+      "@id": "kg:cycloidal_discs",
+      "type": "kg:Component",
+      "label": "Циклоидные диски",
+      "partOf": [
+        {
+          "@id": "kg:cycloidal_reducer"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:gear_steel_18crnimo7_6"
+        },
+        {
+          "@id": "kg:gear_steel_20mncr5"
+        },
+        {
+          "@id": "kg:stainless_steel_440c"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:contact_fatigue"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:fracture_toughness"
+        },
+        {
+          "@id": "kg:dimensional_stability"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:carburizing"
+        },
+        {
+          "@id": "kg:nitriding"
+        },
+        {
+          "@id": "kg:turning_grinding"
+        },
+        {
+          "@id": "kg:coating"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:gear_pitting"
+        }
+      ]
+    },
+    {
+      "@id": "kg:planetary_reducer",
+      "type": "kg:Component",
+      "label": "Планетарный редуктор",
+      "partOf": [
+        {
+          "@id": "kg:reducers"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:gear_steel_18crnimo7_6"
+        },
+        {
+          "@id": "kg:gear_steel_20mncr5"
+        },
+        {
+          "@id": "kg:bearing_steel_52100"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:contact_fatigue"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:stiffness"
+        },
+        {
+          "@id": "kg:low_friction"
+        },
+        {
+          "@id": "kg:dimensional_stability"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:carburizing"
+        },
+        {
+          "@id": "kg:nitriding"
+        },
+        {
+          "@id": "kg:turning_grinding"
+        },
+        {
+          "@id": "kg:polishing"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:gear_pitting"
+        },
+        {
+          "@id": "kg:bearing_fatigue"
+        }
+      ]
+    },
+    {
+      "@id": "kg:sun_gear",
+      "type": "kg:Component",
+      "label": "Солнечная шестерня",
+      "partOf": [
+        {
+          "@id": "kg:planetary_reducer"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:gear_steel_18crnimo7_6"
+        },
+        {
+          "@id": "kg:gear_steel_20mncr5"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:contact_fatigue"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:torsional_stiffness"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:carburizing"
+        },
+        {
+          "@id": "kg:nitriding"
+        },
+        {
+          "@id": "kg:turning_grinding"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:gear_pitting"
+        }
+      ]
+    },
+    {
+      "@id": "kg:planet_gears",
+      "type": "kg:Component",
+      "label": "Планетарные шестерни / сателлиты",
+      "partOf": [
+        {
+          "@id": "kg:planetary_reducer"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:gear_steel_18crnimo7_6"
+        },
+        {
+          "@id": "kg:gear_steel_20mncr5"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:contact_fatigue"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:fracture_toughness"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:carburizing"
+        },
+        {
+          "@id": "kg:nitriding"
+        },
+        {
+          "@id": "kg:turning_grinding"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:gear_pitting"
+        }
+      ]
+    },
+    {
+      "@id": "kg:ring_gear",
+      "type": "kg:Component",
+      "label": "Коронная шестерня с внутренними зубьями",
+      "partOf": [
+        {
+          "@id": "kg:planetary_reducer"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:gear_steel_18crnimo7_6"
+        },
+        {
+          "@id": "kg:gear_steel_20mncr5"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:contact_fatigue"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:stiffness"
+        },
+        {
+          "@id": "kg:dimensional_stability"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:carburizing"
+        },
+        {
+          "@id": "kg:nitriding"
+        },
+        {
+          "@id": "kg:turning_grinding"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:gear_pitting"
+        }
+      ]
+    },
+    {
+      "@id": "kg:planetary_output",
+      "type": "kg:Component",
+      "label": "Выходной узел планетарного редуктора",
+      "partOf": [
+        {
+          "@id": "kg:planetary_reducer"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:stainless_steel_17_4ph"
+        },
+        {
+          "@id": "kg:gear_steel_18crnimo7_6"
+        },
+        {
+          "@id": "kg:titanium_ti6al4v"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:static_strength"
+        },
+        {
+          "@id": "kg:fatigue_strength"
+        },
+        {
+          "@id": "kg:stiffness"
+        },
+        {
+          "@id": "kg:dimensional_stability"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:cnc_machining"
+        },
+        {
+          "@id": "kg:turning_grinding"
+        },
+        {
+          "@id": "kg:passivation"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:fretting"
+        }
+      ]
+    },
+    {
+      "@id": "kg:reducer_housing",
+      "type": "kg:Component",
+      "label": "Корпус редуктора",
+      "partOf": [
+        {
+          "@id": "kg:reducers"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:aluminum_7075_t6"
+        },
+        {
+          "@id": "kg:aluminum_6061_t6"
+        },
+        {
+          "@id": "kg:stainless_steel_17_4ph"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:stiffness"
+        },
+        {
+          "@id": "kg:low_mass"
+        },
+        {
+          "@id": "kg:thermal_stability"
+        },
+        {
+          "@id": "kg:dimensional_stability"
+        },
+        {
+          "@id": "kg:machinability"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:cnc_machining"
+        },
+        {
+          "@id": "kg:anodizing"
+        },
+        {
+          "@id": "kg:passivation"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:thermal_distortion"
+        },
+        {
+          "@id": "kg:galvanic_corrosion"
+        }
+      ]
+    },
+    {
+      "@id": "kg:input_shaft",
+      "type": "kg:Component",
+      "label": "Входной вал",
+      "partOf": [
+        {
+          "@id": "kg:reducers"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:stainless_steel_17_4ph"
+        },
+        {
+          "@id": "kg:stainless_steel_440c"
+        },
+        {
+          "@id": "kg:gear_steel_18crnimo7_6"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:fatigue_strength"
+        },
+        {
+          "@id": "kg:torsional_stiffness"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:dimensional_stability"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:turning_grinding"
+        },
+        {
+          "@id": "kg:nitriding"
+        },
+        {
+          "@id": "kg:polishing"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:fretting"
+        },
+        {
+          "@id": "kg:galling"
+        }
+      ]
+    },
+    {
+      "@id": "kg:output_shaft",
+      "type": "kg:Component",
+      "label": "Выходной вал",
+      "partOf": [
+        {
+          "@id": "kg:reducers"
+        }
+      ],
+      "candidateMaterial": [
+        {
+          "@id": "kg:stainless_steel_17_4ph"
+        },
+        {
+          "@id": "kg:stainless_steel_440c"
+        },
+        {
+          "@id": "kg:gear_steel_18crnimo7_6"
+        }
+      ],
+      "requiresCriterion": [
+        {
+          "@id": "kg:fatigue_strength"
+        },
+        {
+          "@id": "kg:torsional_stiffness"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:dimensional_stability"
+        },
+        {
+          "@id": "kg:corrosion_resistance"
+        }
+      ],
+      "compatibleProcess": [
+        {
+          "@id": "kg:turning_grinding"
+        },
+        {
+          "@id": "kg:nitriding"
+        },
+        {
+          "@id": "kg:polishing"
+        },
+        {
+          "@id": "kg:passivation"
+        }
+      ],
+      "recommendationStatus": "screening_only",
+      "confidence": "medium",
+      "notes": "",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ],
+      "risk": [
+        {
+          "@id": "kg:fretting"
+        },
+        {
+          "@id": "kg:galling"
+        }
+      ]
+    },
+    {
+      "@id": "kg:rule_sterilizable_exposed",
+      "type": "kg:SelectionRule",
+      "label": "Открытая или регулярно очищаемая деталь должна быть совместима с заданным циклом стерилизации/дезинфекции",
+      "appliesWhen": [
+        {
+          "@id": "kg:cleanability"
+        },
+        {
+          "@id": "kg:corrosion_resistance"
+        },
+        {
+          "@id": "kg:chemical_resistance"
+        },
+        {
+          "@id": "kg:sterilization_compatibility"
+        }
+      ],
+      "recommendationStatus": "heuristic_rule",
+      "confidence": "medium",
+      "notes": "Если exposure=sterilization_or_disinfection, исключать материалы без подтверждения химической и термической стойкости.",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:rule_rolling_contact",
+      "type": "kg:SelectionRule",
+      "label": "Элементы качения и дорожки требуют контактной выносливости и контроля износа",
+      "appliesWhen": [
+        {
+          "@id": "kg:contact_fatigue"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:low_friction"
+        },
+        {
+          "@id": "kg:dimensional_stability"
+        }
+      ],
+      "recommendationStatus": "heuristic_rule",
+      "confidence": "medium",
+      "notes": "Для роликов, шариков и колец проверять срок службы, контактные напряжения, смазку, загрязнение и коррозию.",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:rule_precision_link",
+      "type": "kg:SelectionRule",
+      "label": "Звенья и фланцы должны обеспечивать жёсткость и стабильность точности при ограничении массы",
+      "appliesWhen": [
+        {
+          "@id": "kg:stiffness"
+        },
+        {
+          "@id": "kg:specific_stiffness"
+        },
+        {
+          "@id": "kg:dimensional_stability"
+        },
+        {
+          "@id": "kg:low_mass"
+        },
+        {
+          "@id": "kg:fatigue_strength"
+        }
+      ],
+      "recommendationStatus": "heuristic_rule",
+      "confidence": "medium",
+      "notes": "Сравнивать не только предел прочности, но и жёсткость, температурные деформации, соединения и модальные характеристики.",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:rule_gear",
+      "type": "kg:SelectionRule",
+      "label": "Зубчатые детали требуют контактной выносливости, поверхностной твёрдости и контролируемой термообработки",
+      "appliesWhen": [
+        {
+          "@id": "kg:contact_fatigue"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:heat_treatability"
+        },
+        {
+          "@id": "kg:dimensional_stability"
+        }
+      ],
+      "recommendationStatus": "heuristic_rule",
+      "confidence": "medium",
+      "notes": "Отбраковывать варианты без подтверждённой технологии термообработки, контроля деформаций и расчёта ресурса передачи.",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:rule_polymer_sliding",
+      "type": "kg:SelectionRule",
+      "label": "Полимерные скользящие детали должны оцениваться по ползучести, износу, паре трения и старению",
+      "appliesWhen": [
+        {
+          "@id": "kg:low_friction"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:chemical_resistance"
+        },
+        {
+          "@id": "kg:sterilization_compatibility"
+        },
+        {
+          "@id": "kg:dimensional_stability"
+        }
+      ],
+      "recommendationStatus": "heuristic_rule",
+      "confidence": "medium",
+      "notes": "Не выбирать полимер только по низкому трению; нужны PV-условия, нагрузка, температура, контртело и цикл стерилизации.",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:rule_rotor_retention",
+      "type": "kg:SelectionRule",
+      "label": "Бандаж ротора должен быть проверен по центробежной прочности, усталости, балансу и старению соединения",
+      "appliesWhen": [
+        {
+          "@id": "kg:fatigue_strength"
+        },
+        {
+          "@id": "kg:specific_stiffness"
+        },
+        {
+          "@id": "kg:thermal_stability"
+        },
+        {
+          "@id": "kg:joining_compatibility"
+        }
+      ],
+      "recommendationStatus": "heuristic_rule",
+      "confidence": "medium",
+      "notes": "Для композитов обязательны испытания материала и узла, контроль дефектов и сценарий разрушения.",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:rule_material_pair",
+      "type": "kg:SelectionRule",
+      "label": "Материалы сопряжённых деталей оцениваются как пара, а не независимо",
+      "appliesWhen": [
+        {
+          "@id": "kg:low_friction"
+        },
+        {
+          "@id": "kg:wear_resistance"
+        },
+        {
+          "@id": "kg:corrosion_resistance"
+        },
+        {
+          "@id": "kg:joining_compatibility"
+        }
+      ],
+      "recommendationStatus": "heuristic_rule",
+      "confidence": "medium",
+      "notes": "Проверять гальванические пары, заедание, фреттинг, совместимость покрытий и образование частиц.",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:rule_economic",
+      "type": "kg:SelectionRule",
+      "label": "Финальный выбор учитывает стоимость жизненного цикла и доступность производства",
+      "appliesWhen": [
+        {
+          "@id": "kg:economic_feasibility"
+        },
+        {
+          "@id": "kg:supply_chain"
+        },
+        {
+          "@id": "kg:machinability"
+        },
+        {
+          "@id": "kg:recyclability"
+        }
+      ],
+      "recommendationStatus": "heuristic_rule",
+      "confidence": "medium",
+      "notes": "Применять после прохождения жёстких требований безопасности и функциональности; не компенсировать недостаток надёжности низкой ценой.",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    },
+    {
+      "@id": "kg:robot_components",
+      "hasComponent": [
+        {
+          "@id": "kg:support_structure"
+        }
+      ]
+    },
+    {
+      "@id": "kg:robot_components",
+      "hasComponent": [
+        {
+          "@id": "kg:manipulator"
+        }
+      ]
+    },
+    {
+      "@id": "kg:robot_components",
+      "hasComponent": [
+        {
+          "@id": "kg:joints_connections"
+        }
+      ]
+    },
+    {
+      "@id": "kg:robot_components",
+      "hasComponent": [
+        {
+          "@id": "kg:drive_system"
+        }
+      ]
+    },
+    {
+      "@id": "kg:robot_components",
+      "hasComponent": [
+        {
+          "@id": "kg:reducers"
+        }
+      ]
+    },
+    {
+      "@id": "kg:knowledge_graph",
+      "derivedFrom": [
+        {
+          "@id": "kg:source_corpus_primary"
+        },
+        {
+          "@id": "kg:source_corpus_component"
+        }
+      ]
+    }
+  ]
+}
